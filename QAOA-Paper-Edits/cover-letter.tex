@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+
+\begin{document}
+
+8 December 2026
+
+To the Editors, \textit{npj Quantum Information}
+
+Dear Editors,
+
+We submit our manuscript, ``A Scalable Hybrid Quantum-Classical QAOA Framework for Max-Cut Bipartitioning of Weighted Social Interaction Graphs'', for consideration as an Article.
+
+Dividing a social network so that interaction between two groups is maximised is a weighted Max-Cut problem. The Quantum Approximate Optimisation Algorithm (QAOA) is a natural candidate for it on near-term devices, but one circuit needs one qubit per user, and success on small graphs is often judged by a best sampled bitstring that chance alone can produce.
+
+Our study addresses both points. On a weighted 16-node graph with a verified optimum, we separate the quality of the prepared quantum state from the outcome of finite sampling, compare against classical baselines and examine a simulated hardware noise model. Shallow QAOA concentrates probability on optimal cuts but shows no advantage over classical heuristics. We then describe a block-coordinate decomposition that caps each subproblem at 12 qubits. In noiseless classical simulation it exceeded a lightly tuned greedy baseline on synthetic graphs of 100 to 3,000 nodes, but not in a single sweep at 20,000 nodes. No experiments were run on physical quantum hardware.
+
+We believe the manuscript suits \textit{npj Quantum Information} because it offers a measured assessment of what a widely studied quantum optimisation algorithm does and does not deliver on an applied problem, with its limitations stated explicitly.
+
+The manuscript is original, has not been published and is not under consideration elsewhere. All authors have approved its submission and declare no competing interests. This research was supported by the Maharashtra Quantum Mission under Grant No.\ 1381878/HTED-11011(11)/13/2025-MHT-(TE-2).
+
+Thank you for considering our submission.
+
+Yours sincerely,
+
+\vspace{6pt}
+\begin{minipage}[t]{0.5\textwidth}
+\raggedright
+\textbf{Viraj Nalbalwar}\\
+Corresponding author\\
+Department of Computer Science \& Engineering,\\
+COEP Technological University, Pune, India\\
+\href{mailto:nalbalwarvs24.comp@coeptech.ac.in}{\small nalbalwarvs24.comp@coeptech.ac.in}\\
+ORCID: 0009-0004-6122-729X
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\raggedright
+\textbf{Mukta Nivelkar}\\
+Corresponding author\\
+Department of Computer Science \& Engineering,\\
+Fr. Conceicao Rodrigues Institute of Technology,\\
+Vashi, Navi Mumbai, India\\
+\href{mailto:mukta.nivelkar@fcrit.ac.in}{\small mukta.nivelkar@fcrit.ac.in}\\
+ORCID: 0000-0001-7452-6978
+\end{minipage}
+
+\end{document}

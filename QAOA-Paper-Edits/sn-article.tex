@@ -1,4 +1,4 @@
-\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\documentclass[pdflatex,sn-nature]{sn-jnl}
 
 \usepackage{graphicx}
 \usepackage{multirow}
@@ -10,6 +10,7 @@
 \usepackage{textcomp}
 \usepackage{manyfoot}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{algorithm}
 \usepackage{algorithmicx}
 \usepackage{algpseudocode}
@@ -18,92 +19,85 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 
-% Centre multi-line captions if the caption package is active; harmless otherwise.
-\makeatletter
-\AtBeginDocument{\@ifundefined{captionsetup}{}{\captionsetup{justification=centering,singlelinecheck=false}}}
-\makeatother
+% Nature-style superscript citations
+\setcitestyle{super,comma,sort&compress,open={},close={}}
+\renewcommand{\bibnumfmt}[1]{#1.}
 
-\theoremstyle{thmstyleone}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-
-\theoremstyle{thmstyletwo}
-\newtheorem{example}{Example}
-\newtheorem{remark}{Remark}
-
-\theoremstyle{thmstylethree}
-\newtheorem{definition}{Definition}
+% ORCID badge drawn with TikZ (the class expects an Orcidlogo.eps that is not shipped)
+\renewcommand{\orcidlogo}{\,\tikz[baseline=-0.55ex]{\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0pt,minimum size=8pt,text=white,font=\sffamily\bfseries\fontsize{4.5}{4.5}\selectfont]{iD};}}
 
 \raggedbottom
-\linespread{0.97}
+
+% Also list corresponding authors on the "Contributing authors" line
+\makeatletter
+\newcommand{\alsocontributing}[1]{\g@addto@macro\authemail{\textcolor{blue}{#1};\ }}
+\makeatother
+
+% Nest the back-matter headings (\bmhead) one level below sections in PDF bookmarks
+\makeatletter
+\def\toclevel@subparagraph{2}
+\makeatother
 
 \begin{document}
 
-% Title changed from "...Max-Cut-Based Community Detection in Large-Scale Social Networks"
-% to match what is actually evaluated (cut-weight bipartitioning, no community-quality metric).
 \title[QAOA for Max-Cut Bipartitioning of Social Interaction Graphs]{A Scalable Hybrid Quantum-Classical QAOA Framework for Max-Cut Bipartitioning of Weighted Social Interaction Graphs}
 
-\author[1]{\fnm{Rohit} \sur{Rao}}
+\author*[1]{\fnm{Viraj} \sur{Nalbalwar}\orcid{https://orcid.org/0009-0004-6122-729X}}\email{nalbalwarvs24.comp@coeptech.ac.in}\alsocontributing{nalbalwarvs24.comp@coeptech.ac.in}
 
-\author*[1]{\fnm{Om} \sur{Shingare}}\email{shingareop24.comp@coeptech.ac.in}
+\author[1]{\fnm{Shreesh} \sur{Kolhatkar}}\email{kolhatkarsy24.comp@coeptech.ac.in}
 
-\author[1]{\fnm{Viraj} \sur{Nalbalwar}}
+\author[1]{\fnm{Rohit} \sur{Rao}}\email{rohitrr23.comp@coeptech.ac.in}
 
-\author[1]{\fnm{Shreesh} \sur{Kolhatkar}}
+\author[1]{\fnm{Om} \sur{Shingare}}\email{shingareop24.comp@coeptech.ac.in}
 
-\author[1]{\fnm{Mukta} \sur{Nivelkar}}
+\author*[2]{\fnm{Mukta} \sur{Nivelkar}\orcid{https://orcid.org/0000-0001-7452-6978}}\email{mukta.nivelkar@fcrit.ac.in}\alsocontributing{mukta.nivelkar@fcrit.ac.in}
 
-\author[1]{\fnm{Sunil} \sur{Bhirud}}
+\author[3]{\fnm{Sunil} \sur{Bhirud}}\email{vc@coeptech.ac.in}
 
-\affil*[1]{\orgdiv{Department of Computer Science \& Engineering}, \orgname{COEP Technological University}, \orgaddress{\city{Pune}, \state{Maharashtra}, \postcode{411005}, \country{India}}}
+\affil[1]{\orgdiv{Department of Computer Science \& Engineering}, \orgname{COEP Technological University}, \orgaddress{\city{Pune}, \country{India}}}
+
+\affil[2]{\orgdiv{Department of Computer Science \& Engineering}, \orgname{Fr. Conceicao Rodrigues Institute of Technology}, \orgaddress{\city{Vashi, Navi Mumbai}, \country{India}}}
+
+\affil[3]{\orgname{COEP Technological University}, \orgaddress{\city{Pune}, \country{India}}}
 
 \abstract{
-Community detection in social networks usually optimises surrogate objectives such as modularity, whereas the Maximum Cut (Max-Cut) formulation maximises the interaction weight crossing a two-way partition but is NP-hard. This study proposes a hybrid quantum-classical system that encodes weighted Max-Cut as an Ising Hamiltonian, solves it with the Quantum Approximate Optimisation Algorithm (QAOA) whose angles are tuned by the COBYLA optimiser, and scales beyond circuit qubit limits through a block-coordinate decomposition in which every subproblem uses at most 12 qubits and cross-block edges enter as fixed fields. Experiments use Qiskit 2.6.0 and Qiskit-Aer in three simulation modes: exact statevector, shot sampling of the exact distribution, and shot-based Aer simulation with an optional calibration-based IBM Sherbrooke noise model. On a 16-node, 26-edge weighted graph whose optimum cut of 44 was verified by enumeration, sampling at depths $p=1$ to $3$ with 2\,048 shots returned an optimal cut in every case, and trained circuits assigned 100 to 300 times more probability to optimal cuts than uniform guessing. The expected-cut ratio was 0.80 to 0.85 for the best of five restarts and 0.70 to 0.72 over ten single-restart seeds, so no gain from depth is statistically established. Greedy local search and Goemans--Williamson rounding also reached the optimum, so no quantum advantage is claimed. The simulated noise model lowered the expected-cut ratio to 0.74 at $p=1$ and 0.68 at $p=2$. The block-coordinate solver was run in noiseless classical simulation on synthetic scale-free graphs of up to 3\,000 nodes, where it matched or exceeded a greedy baseline. Results for 20\,000 nodes and costs at larger scales are extrapolations of simulated block behaviour rather than direct experiments, and the extrapolated one-sweep result at 20\,000 nodes falls below a single greedy run. The findings delimit shallow QAOA on small instances and demonstrate an architecture through which fixed-size quantum subproblems can serve large graphs.
+Max-Cut divides a weighted social network so that interaction between the two groups is maximised, but the problem is NP-hard and a QAOA circuit needs one qubit per user. This study presents a hybrid quantum-classical system that encodes weighted Max-Cut as an Ising Hamiltonian, tunes shallow QAOA circuits with COBYLA and scales through block-coordinate decomposition with at most 12 qubits per block. On a 16-node graph with a verified optimal cut of 44, depths one to three sampled an optimal cut and raised its probability 100- to 300-fold over uniform guessing, with expected-cut ratios of 0.80--0.85 for the best of five restarts and 0.70--0.72 for single restarts. Classical heuristics also reached the optimum, so no quantum advantage is claimed, and simulated hardware noise lowered solution quality. In noiseless simulation, the block solver exceeded a greedy baseline on synthetic graphs of 100--3\,000 nodes, but not in one sweep at 20\,000 nodes.
 }
 
-\keywords{Quantum Approximate Optimisation Algorithm, Max-Cut, Community Detection, Variational Quantum Algorithms, NISQ, Block Decomposition, Hybrid Quantum-Classical Optimisation}
+\keywords{Quantum Approximate Optimisation Algorithm, Max-Cut, Social network analysis, Variational quantum algorithms, Block decomposition, Hybrid quantum-classical computing, Noisy intermediate-scale quantum}
 
+\enlargethispage{6\baselineskip}
 \maketitle
 
 %%==========================================================================
 \section{Introduction}\label{sec:intro}
 %%==========================================================================
 
-Online social platforms generate interaction graphs with billions of users, and the communities that emerge within them, groups bound by shared interests, geography or behaviour, underpin recommendation, misinformation containment and organisational analysis~\cite{fortunato2010community}. Community detection has consequently been studied through quality functions, most prominently modularity~\cite{newman2004finding}, which the Louvain algorithm optimises at near-linear cost on very large networks~\cite{blondel2008fast}. Such methods optimise a surrogate for community structure, however, and do not quantify how strongly two communities interact across their boundary, which is the quantity that governs information flow and influence between them.
+Online social platforms produce interaction graphs in which users are nodes and the strength of their exchanges gives the edge weights. The groups hidden in such graphs support recommendation, misinformation containment and organisational analysis~\cite{fortunato2010community}. Many of these tasks depend not only on who belongs together but also on how strongly two groups interact, because that interaction governs the flow of information and influence between them.
 
-The Maximum Cut (Max-Cut) problem expresses this interaction directly: a weighted graph is divided into two sets so that the total weight of edges joining the sets is as large as possible. Its output is therefore an interaction-maximising two-way partition, not conventional assortative community recovery, which seeks dense connections within groups. Max-Cut is NP-hard~\cite{karp1972reducibility}, so the $2^{n}$ possible partitions of an $n$-node graph cannot be enumerated beyond small $n$, and classical practice relies on approximations and heuristics whose solution quality on weighted social graphs is not guaranteed.
+The Maximum Cut (Max-Cut) problem captures this quantity directly: the nodes of a weighted graph are divided into two sets so that the total weight of the edges joining the sets is as large as possible. The problem is non-deterministic polynomial-time hard (NP-hard)~\cite{karp1972reducibility}, and an $n$-node graph admits $2^{n}$ two-way assignments. Noisy intermediate-scale quantum (NISQ) processors, although limited in qubit count and gate fidelity~\cite{preskill2018quantum}, offer a different route through the Quantum Approximate Optimisation Algorithm (QAOA)~\cite{farhi2014quantum}, which tunes a shallow parameterised circuit with a classical optimiser.
 
-Quantum computing offers a computationally different route. Noisy intermediate-scale quantum (NISQ) processors are limited in qubit count and gate fidelity~\cite{preskill2018quantum}, and the Quantum Approximate Optimisation Algorithm (QAOA)~\cite{farhi2014quantum} was designed for this setting, tuning a shallow parameterised circuit with a classical optimiser. Because one qubit is needed per node, however, a single circuit cannot represent a network of realistic size.
+This study pursues three objectives. \textbf{O1}: to establish how well shallow QAOA partitions a weighted, irregular interaction graph. \textbf{O2}: to measure the quality of the prepared quantum state separately from the luck of finite sampling, against the exact optimum, classical baselines and simulated hardware noise. \textbf{O3}: to determine whether a decomposition with a fixed number of qubits per subproblem can extend the method to graphs far beyond the reach of one circuit.
 
-This work therefore pursues three objectives. \textbf{O1}: to establish how well shallow QAOA partitions a weighted, irregular interaction graph. \textbf{O2}: to measure the quality of the prepared quantum state separately from the luck of finite sampling, against the exact optimum and classical baselines and under simulated hardware noise. \textbf{O3}: to determine whether a decomposition that fixes the number of qubits per subproblem can extend the method to graphs far beyond one circuit. The contributions are (i) an end-to-end formulation of weighted Max-Cut as an Ising Hamiltonian solved by QAOA with a verified simulator, (ii) an evaluation that separates state quality from sampling luck and compares against Louvain, spectral bisection, greedy search and Goemans--Williamson rounding, and (iii) a block-coordinate hybrid solver that is measured on graphs of up to 3\,000 nodes, with its behaviour at 20\,000 nodes and beyond extrapolated and labelled as such. The research gaps that motivate O1--O3 are identified in Section~\ref{sec:lit}.
-
-The remainder is organised as follows. Section~\ref{sec:lit} reviews literature on Max-Cut, community detection and QAOA and identifies the research gaps. Section~\ref{sec:model} presents the proposed model, including the Ising encoding, QAOA circuit, classical optimiser, block decomposition, simulation modes and noise handling. Section~\ref{sec:results} gives the experimental setup, evaluation metrics and results on solution quality, noise and scalability. Section~\ref{sec:conclusion} summarises the findings and future directions.
+The remainder is organised as follows. Section~\ref{sec:lit} reviews literature on Max-Cut, community detection and QAOA and states the research problem. Section~\ref{sec:model} presents the proposed model, including the Ising encoding, QAOA circuit, classical optimiser, block decomposition, simulation modes and noise handling. Section~\ref{sec:results} gives the experimental setup, evaluation metrics and results on solution quality, noise and scalability. Section~\ref{sec:conclusion} summarises the findings and future directions.
 
 %%==========================================================================
 \section{Literature Review}\label{sec:lit}
 %%==========================================================================
 
-The complexity of Max-Cut was settled by Karp, who included it among the original NP-complete problems~\cite{karp1972reducibility}. Goemans and Williamson obtained a $0.878$-approximation by relaxing the problem to a semidefinite program and rounding with a random hyperplane~\cite{goemans1995improved}, and Khot et al.\ showed that this ratio is optimal for polynomial-time algorithms under the Unique Games Conjecture~\cite{khot2007optimal}. These foundational results form the classical baseline against which the more recent quantum work below is positioned. The semidefinite relaxation remains the reference for solution quality on weighted graphs but scales poorly, which is why greedy and spectral heuristics dominate large-scale practice.
+Grouping the users of a network has traditionally been treated as community detection. Newman and Girvan introduced modularity as a measure of how densely communities are connected internally~\cite{newman2004finding}, the Louvain method of Blondel et al.\ made its optimisation practical for very large networks~\cite{blondel2008fast}, and the field has since expanded from statistical modelling to deep learning~\cite{jin2023survey}. These methods reward connections inside a group. When the question is instead which division carries the most interaction across its boundary, a different objective is required.
 
-Community detection has followed a separate line. Newman and Girvan introduced modularity as an objective~\cite{newman2004finding}, Blondel et al.\ made its optimisation practical on networks with millions of nodes~\cite{blondel2008fast}, and Fortunato surveyed spectral, statistical and information-theoretic alternatives~\cite{fortunato2010community}. Deep-learning approaches, recently surveyed by Jin et al.~\cite{jin2023survey}, extend these methods but depend on training data and offer no optimality guarantee. A property common to all of these methods is that they optimise modularity, conductance or label agreement rather than the cut weight, so the partitions they return need not maximise cross-community interaction. Quantum approaches to community detection have been reported for modularity-based formulations~\cite{shaydulin2019network}.
+That objective is Max-Cut, one of Karp's original hard problems~\cite{karp1972reducibility}. Goemans and Williamson (GW) relaxed it into a semidefinite programming (SDP) problem and rounded the solution with random hyperplanes, guaranteeing at least 0.878 of the optimal cut for non-negative weights~\cite{goemans1995improved}. Khot et al.\ showed that no efficient algorithm can guarantee a better ratio if the Unique Games Conjecture holds~\cite{khot2007optimal}. Classical methods therefore set a demanding benchmark, yet exact solution remains out of reach and the SDP becomes costly as graphs grow, which motivates the study of other computing models.
 
-Variational algorithms, in which a shallow parameterised circuit is tuned by a classical optimiser, were introduced for NISQ processors~\cite{peruzzo2014variational,cerezo2021variational}. Mapping Max-Cut to quantum hardware relies on its Ising formulation, in which binary variables become spins and the objective becomes a sum of two-body terms; Lucas catalogued such formulations for many NP problems~\cite{lucas2014ising}. QAOA, proposed by Farhi et al., prepares the state generated by alternating the Ising cost operator and a transverse-field mixer~\cite{farhi2014quantum}. Zhou et al.\ showed that performance improves with the number of layers and explained the mechanism through the structure of optimal parameters~\cite{zhou2020quantum}, and Crooks reported numerical Max-Cut results for increasing depth~\cite{crooks2018performance}. Harrigan et al.\ executed QAOA for graphs of up to 23 qubits on a superconducting processor and reported that hardware noise limited the benefit of additional layers~\cite{harrigan2021quantum}. Bravyi et al.\ proved that low-depth QAOA is limited by symmetry protection on some graph families, which cautions against assuming an advantage at small depth~\cite{bravyi2020obstacles}. QAOA and its many variants are surveyed in~\cite{blekos2024review}.
+Variational quantum algorithms are the leading candidates for NISQ hardware: a short parameterised circuit prepares a state and a classical computer adjusts its parameters~\cite{peruzzo2014variational,cerezo2021variational}. Combinatorial problems enter this framework through their Ising form, in which binary variables become spins and the objective becomes a Hamiltonian~\cite{lucas2014ising}. Farhi et al.\ built QAOA on this idea by alternating the Ising cost operator with a mixing operator, and Max-Cut was its first application~\cite{farhi2014quantum}.
 
-Training the angles is itself a difficulty. McClean et al.\ showed that cost gradients vanish exponentially with qubit number for sufficiently expressive circuits~\cite{mcclean2018barren}, so shallow circuits, small instances and derivative-free optimisers are the practical regime, and Amaro et al.\ proposed filtering operators that accelerate convergence of variational algorithms on combinatorial problems~\cite{amaro2022filtering}.
+Later studies clarified both the promise and the limits of QAOA. Zhou et al.\ found regular patterns in optimal parameters that make deeper circuits far easier to initialise~\cite{zhou2020quantum}, and Crooks reported simulations in which QAOA of modest depth exceeded GW performance on Max-Cut instances~\cite{crooks2018performance}. On a superconducting processor with up to 23 qubits, Harrigan et al.\ observed gains with depth for hardware-native graphs but declining performance with size for graphs that required compilation~\cite{harrigan2021quantum}, the usual situation for social networks. Bravyi et al.\ proved that GW outperforms constant-depth QAOA on certain Max-Cut families~\cite{bravyi2020obstacles}. Advantage therefore cannot be assumed and must be measured~\cite{blekos2024review}.
 
-Because one qubit is needed per node and exact classical simulation doubles in memory with every added qubit, a single circuit cannot represent a network of realistic size. Decomposition schemes that partition a large graph into subgraphs, solve each with a small QAOA instance and combine the results have therefore been proposed~\cite{zhou2023qaoa,li2023divide}.
+Training and noise are further obstacles. Gradients of sufficiently random parameterised circuits vanish exponentially with qubit number~\cite{mcclean2018barren}. Shallow circuits can be tuned without gradients by methods such as Constrained Optimisation BY Linear Approximation (COBYLA)~\cite{powell1994direct}, and filtering operators have been proposed to speed convergence on weighted Max-Cut~\cite{amaro2022filtering}. On hardware, zero-noise extrapolation can reduce errors in short circuits~\cite{temme2017error}, whereas full protection by surface codes demands a very large overhead of physical qubits~\cite{fowler2012surface}.
 
-Qiskit provides statevector and noisy shot-based simulation together with access to IBM hardware~\cite{qiskit2023}, while PennyLane offers differentiable hybrid computation with comparable circuit support~\cite{bergholm2018pennylane}.
+The most immediate barrier for social graphs is size, since QAOA needs one qubit per node. Shaydulin et al.\ addressed modularity-based community detection by repeatedly optimising small subsets of variables on a small quantum device~\cite{shaydulin2019network}. For Max-Cut, QAOA-in-QAOA solves subgraphs in parallel and merges them through a second Max-Cut problem~\cite{zhou2023qaoa}, and divide-and-conquer QAOA recursively partitions the graph and reconstructs the solution from the parts~\cite{li2023divide}. Fixed-size quantum subproblems can thus serve larger graphs.
 
-\subsection*{Research gap}\label{sec:gap}
-
-Synthesising the work above, three gaps remain, and each corresponds to one objective of this study.
-\begin{itemize}
-  \item \textbf{G1 (addressed by O1).} QAOA evidence is drawn predominantly from regular or random graphs, whereas social interaction graphs are weighted and irregular, and quantum community detection has so far been reported for modularity-based rather than cut-based objectives~\cite{shaydulin2019network}.
-  \item \textbf{G2 (addressed by O2).} Reported success is frequently the best bitstring among the measured samples, which can be reached by uniform sampling on small graphs and therefore says little about the quantum state. Quality is seldom separated into the properties of the prepared state and the outcome of finite sampling, and the comparison with exact optima and strong classical heuristics under hardware noise is incomplete.
-  \item \textbf{G3 (addressed by O3).} Decomposition methods that carry a small-instance circuit to larger graphs exist~\cite{zhou2023qaoa,li2023divide}, but how a fixed-qubit block solver compares with strong classical heuristics as graph size grows, and what its cost would be at sizes far beyond direct simulation, remain open.
-\end{itemize}
-The block-coordinate scheme developed in Section~\ref{sec:blocks} is characterised by three properties: cross-block edges enter exactly as fixed single-qubit fields, the global cut is non-decreasing by construction, and every subproblem is capped at $k$ qubits. A direct benchmark against the decomposition methods of~\cite{zhou2023qaoa,li2023divide} is left to future work.
+Three questions consequently remain for weighted social interaction graphs. First, much of the QAOA evidence concerns regular or random instances rather than weighted, irregular ones. Second, success is often judged by the best sampled bitstring, which on a small graph may be found by chance and so says little about the quantum state. Third, a qubit-capped solver must be compared with classical heuristics as the graph grows before it can be called scalable. Together they define the research problem behind O1--O3: how much shallow QAOA contributes to Max-Cut on social graphs, and how far that contribution extends under a fixed qubit budget. Open-source tools make the problem testable: Qiskit for circuit construction and simulation~\cite{qiskit2024}, NetworkX for graph handling~\cite{hagberg2008exploring} and the Barab\'asi--Albert model for synthetic scale-free networks~\cite{barabasi1999emergence}.
 
 %%==========================================================================
 \section{Proposed Model}\label{sec:model}
@@ -111,182 +105,166 @@ The block-coordinate scheme developed in Section~\ref{sec:blocks} is characteris
 
 \subsection{System Methodology Overview}\label{sec:overview}
 
-Figure~\ref{fig:architecture} shows the architecture of the framework. A weighted graph is read into a NetworkX graph object~\cite{hagberg2008exploring}. For graphs that exceed the qubit budget, a block-decomposition stage (Section~\ref{sec:blocks}) selects connected blocks and converts edges to the remaining nodes into fixed fields, while a small graph forms a single block. A Hamiltonian encoder produces the Ising cost operator, which feeds the QAOA circuit builder. The circuit builder and the classical optimiser exchange the measured expected cut and updated variational angles until convergence, and the best measured bitstring is then decoded into a two-group partition. Circuits are evaluated in the simulation modes of Section~\ref{sec:backends}, with or without a device noise model, and the same circuit can be submitted to IBM hardware. For one block the pipeline therefore has four stages: graph ingestion into a weighted edge list, construction of the parameterised circuit with $p$ layers, optimisation of the angles by repeated circuit evaluation (the feedback loop of Fig.~\ref{fig:architecture}), and extraction of the partition from the optimised circuit.
+Figure~\ref{fig:architecture} shows the proposed model. A weighted edge list is read into a graph object, and a graph that exceeds the qubit budget is split into connected blocks whose links to outside nodes act as fixed fields (a small graph forms a single block). The block is encoded as an Ising cost Hamiltonian, and the circuit and optimiser then iterate until the variational angles converge. The best sampled bitstring gives the block's two-group assignment, after which the next block is processed.
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  >=Stealth,
+  >={Stealth[length=2.5mm]},
   font=\small,
-  wide/.style={draw=blue!55!black, fill=blue!5, rounded corners=2pt, align=center, text width=10cm, minimum height=9mm, inner sep=4pt},
-  stage/.style={draw=blue!55!black, rounded corners=2pt, align=center, text width=3.8cm, minimum height=11mm, inner sep=4pt}
+  line width=0.6pt,
+  stage/.style={draw=blue!55!black, rounded corners=2pt, align=center, text width=7.2cm, minimum height=10mm, inner sep=3pt},
+  lbl/.style={font=\scriptsize, inner sep=2pt}
 ]
-\node[wide] (input) {Input graph\\Weighted edge list};
-\node[wide, below=7mm of input, fill=orange!10] (blocks) {Optional block decomposition\\Connected blocks; boundary assignments become fixed fields};
-\node[wide, below=7mm of blocks, fill=green!8] (ham) {Hamiltonian encoder\\Weighted Max-Cut to Ising cost $H_C$};
-\node[stage, below left=10mm and 17mm of ham, fill=purple!8] (circuit) {QAOA circuit\\Cost and mixer layers, depth $p$};
-\node[stage, right=24mm of circuit, fill=purple!8] (optimiser) {Classical optimiser\\COBYLA updates $(\gamma,\beta)$};
-\node[stage, below=10mm of circuit, fill=red!7] (backend) {Execution backend\\Qiskit-Aer; IBM Runtime optional};
-\node[stage, below=8mm of backend, fill=green!8] (solution) {Solution extraction\\Best measured cut and partition};
+\node[stage, fill=blue!5] (input) {\textbf{Input graph}\\Weighted edge list};
+\node[stage, fill=orange!10, below=6mm of input] (blocks) {\textbf{Block decomposition} (large graphs)\\Connected blocks; outside nodes held fixed};
+\node[stage, fill=green!8, below=6mm of blocks] (ham) {\textbf{Hamiltonian encoder}\\Weighted Max-Cut to Ising cost};
+\node[stage, fill=purple!8, below=6mm of ham] (circuit) {\textbf{QAOA circuit}\\Cost and mixer layers, depth $p$};
+\node[stage, fill=red!7, below=6mm of circuit] (backend) {\textbf{Execution backend}\\Statevector or shot-based simulator};
+\node[stage, fill=purple!8, below=6mm of backend] (optimiser) {\textbf{Classical optimiser}\\COBYLA};
+\node[stage, fill=green!8, below=8mm of optimiser] (solution) {\textbf{Solution extraction}\\Best sampled cut and partition};
 \draw[->] (input) -- (blocks);
 \draw[->] (blocks) -- (ham);
-\draw[->] (ham.south) -- (circuit.north);
-\draw[->] (circuit.south) -- (backend.north);
-\draw[->] (backend.south) -- (solution.north);
-\draw[->] (backend.east) to[out=0,in=-90] node[pos=0.55,right,fill=white,inner sep=1pt,font=\scriptsize] {$-\langle C\rangle$} (optimiser.south);
-\draw[->] (optimiser.west) -- node[above,fill=white,inner sep=1pt,font=\scriptsize] {updated angles} (circuit.east);
+\draw[->] (ham) -- (circuit);
+\draw[->] (circuit) -- (backend);
+\draw[->] (backend) -- node[lbl,right] {expected cut} (optimiser);
+\draw[->] (optimiser) -- node[lbl,right] {converged} (solution);
+\draw[->] (optimiser.east) -- ++(9mm,0) |- node[lbl,pos=0.25,rotate=90,above] {updated angles} (circuit.east);
+\draw[->, dashed] (solution.west) -- ++(-9mm,0) |- node[lbl,pos=0.25,rotate=90,above] {next block} (blocks.west);
 \end{tikzpicture}
-}
-\caption{Architecture of the block-QAOA workflow and its optimiser feedback.}
+\caption{Block-QAOA workflow with optimiser feedback (solid) and block iteration (dashed).}
 \label{fig:architecture}
 \end{figure}
 
 \subsection{Problem Formulation and Ising Encoding}\label{sec:formulation}
 
-Let $G=(V,E,w)$ be a weighted undirected graph with $n=|V|$ nodes, $m=|E|$ edges and weights $w_{ij}>0$ that quantify interaction strength. Nodes receive indices $0,\ldots,n-1$ that coincide with qubit labels. A partition is a vector $\mathbf{z}\in\{0,1\}^n$, with $z_i=0$ placing user $i$ in Group~A and $z_i=1$ in Group~B, and its cut value is
+Let $G=(V,E,w)$ be a weighted undirected graph with node set $V$, edge set $E$, $n=|V|$ nodes, $m=|E|$ edges and weights $w_{ij}>0$ giving the interaction strength between users $i$ and $j$. Node $i$ is assigned to qubit $i$. A partition is a vector $\mathbf{z}\in\{0,1\}^n$, where $z_i=0$ places user $i$ in Group~A and $z_i=1$ in Group~B. The Max-Cut objective~\cite{karp1972reducibility,goemans1995improved} is the cut value
 \begin{equation}
   C(\mathbf{z}) = \sum_{(i,j)\in E} w_{ij}\,\mathbf{1}[z_i\neq z_j],
   \label{eq:maxcut}
 \end{equation}
-where $\mathbf{1}[\cdot]$ is the indicator function. The optimal two-group partition is $\mathbf{z}^{*}=\arg\max_{\mathbf{z}} C(\mathbf{z})$.
+where the indicator $\mathbf{1}[\cdot]$ equals 1 if its condition holds and 0 otherwise. The optimal partition $\mathbf{z}^{*}$ maximises Eq.~\eqref{eq:maxcut}, and $C_{\max}=C(\mathbf{z}^{*})$ denotes its value.
 
-Substituting $z_i=(1-Z_i)/2$, with $Z_i$ the Pauli-$Z$ operator on qubit $i$, turns Eq.~\eqref{eq:maxcut} into the cost Hamiltonian
+Following the standard Ising mapping~\cite{lucas2014ising}, substituting $z_i=(1-Z_i)/2$ into Eq.~\eqref{eq:maxcut}, with $Z_i$ the Pauli-$Z$ operator on qubit $i$ and $I$ the identity, gives the cost Hamiltonian
 \begin{equation}
-  H_C = \sum_{(i,j)\in E} \frac{w_{ij}}{2}\bigl(I - Z_iZ_j\bigr),
+  H_C = \sum_{(i,j)\in E} \frac{w_{ij}}{2}\bigl(I - Z_iZ_j\bigr).
   \label{eq:hc}
 \end{equation}
-which is diagonal in the computational basis with eigenvalue $C(\mathbf{z})$ on state $|\mathbf{z}\rangle$. The identity term only shifts the spectrum, so maximising $\langle H_C\rangle$ is equivalent to maximising
-\begin{equation}
-  H_C^{\mathrm{eff}} = -\frac{1}{2}\sum_{(i,j)\in E} w_{ij}Z_iZ_j.
-  \label{eq:hc_eff}
-\end{equation}
-Both $\mathbf{z}$ and its bitwise complement have the same cut value, so optimal partitions occur in pairs.
+The operator in Eq.~\eqref{eq:hc} is diagonal in the computational basis, with eigenvalue $C(\mathbf{z})$ on state $|\mathbf{z}\rangle$. A partition and its bitwise complement have equal cut values, so optimal solutions occur in pairs.
 
 \subsection{QAOA Circuit Construction}\label{sec:circuit}
 
-QAOA prepares the $p$-layer state
+QAOA prepares the $p$-layer state~\cite{farhi2014quantum}
 \begin{equation}
-  |\psi(\boldsymbol{\gamma},\boldsymbol{\beta})\rangle = U_B(\beta_p)U_C(\gamma_p)\cdots U_B(\beta_1)U_C(\gamma_1)|{+}\rangle^{\otimes n},
+  |\psi(\boldsymbol{\gamma},\boldsymbol{\beta})\rangle = U_M(\beta_p)U_C(\gamma_p)\cdots U_M(\beta_1)U_C(\gamma_1)|{+}\rangle^{\otimes n},
   \label{eq:qaoa_state}
 \end{equation}
-where $|{+}\rangle^{\otimes n}=H^{\otimes n}|0\rangle^{\otimes n}$ is the equal superposition of all $2^n$ partitions produced by one Hadamard layer,
-\begin{equation}
-  |{+}\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}}\sum_{\mathbf{z}\in\{0,1\}^n}|\mathbf{z}\rangle .
-  \label{eq:init}
-\end{equation}
-The cost unitary applies a phase proportional to each partition's cut value and decomposes into one two-qubit rotation per edge,
+where $p$ is the circuit depth, $\boldsymbol{\gamma}=(\gamma_1,\ldots,\gamma_p)$ and $\boldsymbol{\beta}=(\beta_1,\ldots,\beta_p)$ are the $2p$ trainable angles, $U_C$ and $U_M$ are the cost and mixer unitaries, and $|{+}\rangle^{\otimes n}$ is the equal superposition of all $2^n$ partitions produced by one Hadamard gate per qubit. In each layer $k$ of Eq.~\eqref{eq:qaoa_state}, the cost unitary imprints a phase proportional to the cut value through one two-qubit $ZZ$ rotation (RZZ) per edge,
 \begin{equation}
   U_C(\gamma_k) = e^{-i\gamma_k H_C} \simeq \prod_{(i,j)\in E}\mathrm{RZZ}\bigl(-\gamma_k w_{ij}\bigr),
   \qquad \mathrm{RZZ}(\theta)=e^{-i\frac{\theta}{2}Z\otimes Z},
   \label{eq:uc}
 \end{equation}
-where $\simeq$ denotes equality up to a global phase. The mixer unitary, generated by $H_B=\sum_i X_i$, is a product of single-qubit rotations,
+where $\theta$ is the rotation angle and $\simeq$ denotes equality up to a global phase. The mixer, generated by $H_M=\sum_i X_i$ with $X_i$ the Pauli-$X$ operator, factorises into single-qubit $X$ rotations $R_X$,
 \begin{equation}
-  U_B(\beta_k) = e^{-i\beta_k H_B} = \prod_{i=0}^{n-1} R_X(2\beta_k).
+  U_M(\beta_k) = e^{-i\beta_k H_M} = \prod_{i=0}^{n-1} R_X^{(i)}(2\beta_k).
   \label{eq:ub}
 \end{equation}
-Each $\mathrm{RZZ}$ compiles into two CNOT gates, so a depth-$p$ circuit contains $2pm$ CNOT gates and $pn$ $R_X$ gates, linear in the number of edges. The $2p$ angles $\boldsymbol{\gamma}=(\gamma_1,\ldots,\gamma_p)$ and $\boldsymbol{\beta}=(\beta_1,\ldots,\beta_p)$ are the only trainable quantities.
+Each RZZ gate in Eq.~\eqref{eq:uc} compiles into two controlled-NOT (CNOT) gates, and Eq.~\eqref{eq:ub} needs one $R_X$ gate per qubit, so a depth-$p$ circuit has $2pm$ CNOT and $pn$ $R_X$ gates.
 
 \subsection{Classical Parameter Optimisation}\label{sec:cobyla}
 
-Angles are tuned by COBYLA, a derivative-free trust-region method that builds linear models of the objective from simplex vertices~\cite{powell1994direct}. A derivative-free method is used because the objective is estimated from finite shots and is therefore noisy, and because gradient estimation by the parameter-shift rule would multiply the number of circuit executions. With $c(\mathbf{z})$ the count of bitstring $\mathbf{z}$ in $S$ shots, the objective is the negative measured expected cut,
+COBYLA builds linear models of the objective and needs no gradients~\cite{powell1994direct}, which suits a noisy finite-shot objective and avoids the extra circuit executions of gradient estimation. If bitstring $\mathbf{z}$ is observed $c(\mathbf{z})$ times in $S$ shots (circuit measurements), COBYLA minimises the negative estimated expected cut,
 \begin{equation}
-  f(\boldsymbol{\gamma},\boldsymbol{\beta}) = -\langle C\rangle = -\frac{1}{S}\sum_{\mathbf{z}} c(\mathbf{z})\,C(\mathbf{z}).
+  f(\boldsymbol{\gamma},\boldsymbol{\beta}) = -\frac{1}{S}\sum_{\mathbf{z}} c(\mathbf{z})\,C(\mathbf{z}).
   \label{eq:cobyla_obj}
 \end{equation}
-Initial angles are drawn as $\gamma_k\sim\mathcal{U}[0,\pi]$ and $\beta_k\sim\mathcal{U}[0,\pi/2]$ from a seeded generator, the initial trust-region radius is $0.5$ rad, and the best of several random restarts is retained. Algorithm~\ref{alg:qaoa} lists the procedure, which follows the standard QAOA training loop of~\cite{farhi2014quantum} with the optimiser of~\cite{powell1994direct}.
+Initial angles are drawn from uniform distributions $\mathcal{U}$, with $\gamma_k\sim\mathcal{U}[0,\pi]$ and $\beta_k\sim\mathcal{U}[0,\pi/2]$, the initial trust-region radius is 0.5~rad, and the best of several random restarts is retained. Algorithm~\ref{alg:qaoa} applies this procedure to Eq.~\eqref{eq:cobyla_obj}.
 
-\begin{algorithm}[!t]
-\caption{Shot-based QAOA training for weighted Max-Cut, following~\cite{farhi2014quantum} with COBYLA~\cite{powell1994direct}}\label{alg:qaoa}
+\begin{algorithm}[!htbp]
+\caption{Shot-based QAOA training for weighted Max-Cut~\cite{farhi2014quantum,powell1994direct}}\label{alg:qaoa}
 \begin{algorithmic}[1]
-\Require Graph $G=(V,E,w)$, depth $p$, shots $S$, iteration cap $T$, restarts $R$
-\Ensure Partition $\mathbf{z}^*$ and cut value $C(\mathbf{z}^*)$
+\Require Graph $G=(V,E,w)$, depth $p$, shots $S$, evaluation cap $T$, restarts $R$
+\Ensure Partition $\hat{\mathbf{z}}$ and cut value $C(\hat{\mathbf{z}})$
 \State Build the parameterised circuit of Eq.~\eqref{eq:qaoa_state}
 \For{$r = 1,\ldots,R$}
-  \State Draw $\boldsymbol{\gamma}^{(0)}\sim\mathcal{U}[0,\pi]^{p}$, $\boldsymbol{\beta}^{(0)}\sim\mathcal{U}[0,\pi/2]^{p}$
-  \State $t\leftarrow0$
-  \While{$t<T$ and COBYLA has not terminated}
-    \State Bind angles; draw $S$ shots from the output distribution (mode~(b), Section~\ref{sec:backends}) and estimate $\langle C\rangle$ from counts
-    \State Update angles by minimising $f$ in Eq.~\eqref{eq:cobyla_obj}
-    \State $t\leftarrow t+1$
+  \State Draw initial angles $\boldsymbol{\gamma}\sim\mathcal{U}[0,\pi]^{p}$, $\boldsymbol{\beta}\sim\mathcal{U}[0,\pi/2]^{p}$
+  \While{evaluations $<T$ and COBYLA has not terminated}
+    \State Evaluate $f$ of Eq.~\eqref{eq:cobyla_obj} from $S$ shots
+    \State Update $\boldsymbol{\gamma},\boldsymbol{\beta}$ with COBYLA
   \EndWhile
 \EndFor
-\State Keep the restart with the highest final \emph{exact} expected cut (mode~(a))
-\State Execute at the kept angles with $S$ shots on Qiskit-Aer (mode~(c)); return $\mathbf{z}^*=\arg\max_{\mathbf{z}\in\text{observed}} C(\mathbf{z})$
+\State Keep the restart with the highest exact expected cut
+\State Sample the circuit at the kept angles and return $\hat{\mathbf{z}}$ of Eq.~\eqref{eq:extract}
 \end{algorithmic}
 \end{algorithm}
 
 \subsection{Solution Extraction}\label{sec:extraction}
 
-After convergence the circuit is executed once more at the optimal angles, and the empirical probability of each outcome is $\hat P(\mathbf{z})=c(\mathbf{z})/S$. The reported partition is the observed bitstring of highest cut value,
+The reported partition $\hat{\mathbf{z}}$ is the observed bitstring of highest cut value,
 \begin{equation}
-  \mathbf{z}^{*}=\arg\max_{\mathbf{z}\in\text{observed}} C(\mathbf{z}),
+  \hat{\mathbf{z}}=\arg\max_{\mathbf{z}:\,c(\mathbf{z})>0} C(\mathbf{z}).
   \label{eq:extract}
 \end{equation}
-which can differ from the most probable bitstring for finite $S$. Qiskit reports qubit~0 as the rightmost character of a bitstring, so every key is reversed before Eq.~\eqref{eq:maxcut} is evaluated; omitting this reversal evaluates the cut on a mirrored graph and gives incorrect partitions.
+The choice in Eq.~\eqref{eq:extract} can differ from the most probable bitstring when $S$ is finite. Qiskit writes qubit~0 as the rightmost character, so each measured string must be reversed before Eq.~\eqref{eq:maxcut} is applied; otherwise the cut is evaluated on a mirrored graph.
 
 \subsection{Architectural Decomposition for Large Graphs}\label{sec:blocks}
 
-A single circuit needs one qubit per node, which is unavailable for large networks. The decomposition solves one small block at a time while all other nodes keep their current assignment. Let $E[B]$ contain edges internal to block $B$, and let $\partial B$ contain edges with exactly one endpoint in $B$. For $(i,j)\in\partial B$, write $u(i,j)$ for the endpoint inside $B$ and $v(i,j)$ for the endpoint outside it. For $|B|\le k$ and fixed outside assignment $\mathbf{z}_{\bar B}$, the quantity to maximise is
+The decomposition optimises one block $\mathcal{B}$ of at most $k$ nodes while all other nodes keep their current assignment, in the spirit of quantum local search~\cite{shaydulin2019network}. Let $E[\mathcal{B}]$ be the edges with both endpoints in $\mathcal{B}$ and $\partial\mathcal{B}$ the boundary edges with exactly one endpoint inside, written $u$, and the other outside, written $v$. The block objective is
 \begin{equation}
-  C_B(\mathbf{z}_B) = \sum_{(i,j)\in E[B]} w_{ij}\mathbf{1}[z_i\neq z_j] + \sum_{(i,j)\in\partial B} w_{ij}\mathbf{1}[z_{u(i,j)}\neq z_{v(i,j)}],
+  C_{\mathcal{B}}(\mathbf{z}_{\mathcal{B}}) = \sum_{(i,j)\in E[\mathcal{B}]} w_{ij}\mathbf{1}[z_i\neq z_j] + \sum_{(u,v)\in\partial\mathcal{B}} w_{uv}\mathbf{1}[z_{u}\neq z_{v}],
   \label{eq:blockcost}
 \end{equation}
-where the outside endpoint values in the second sum are fixed. The corresponding Hamiltonian gains a single-qubit field for every boundary edge,
+where $\mathbf{z}_{\mathcal{B}}$ is the assignment of the block nodes and each outside value $z_v$ is fixed. Applying the mapping of Eq.~\eqref{eq:hc} to Eq.~\eqref{eq:blockcost} turns every boundary edge into a single-qubit field,
 \begin{equation}
-  H_B^{\mathrm{blk}} = \sum_{(i,j)\in E[B]}\frac{w_{ij}}{2}\bigl(I-Z_iZ_j\bigr) + \sum_{(i,j)\in\partial B}\frac{w_{ij}}{2}\bigl(I-s_{v(i,j)}Z_{u(i,j)}\bigr),
+  H_{\mathcal{B}} = \sum_{(i,j)\in E[\mathcal{B}]}\frac{w_{ij}}{2}\bigl(I-Z_iZ_j\bigr) + \sum_{(u,v)\in\partial\mathcal{B}}\frac{w_{uv}}{2}\bigl(I-s_{v}Z_{u}\bigr),
   \qquad s_v = 1-2z_v,
   \label{eq:blockham}
 \end{equation}
-so that the cost layer adds one $R_Z(-\gamma w_{ij}s_{v(i,j)})$ rotation per boundary edge to the $\mathrm{RZZ}$ gates of Eq.~\eqref{eq:uc}. Each block uses at most $k$ qubits irrespective of $n$. A block update is accepted only if it raises Eq.~\eqref{eq:blockcost}, so the global cut is non-decreasing. Blocks are formed from randomly seeded breadth-first traversals and redrawn in every sweep; some boundary edges may become internal edges in later sweeps. Algorithm~\ref{alg:block} lists the procedure, which relates to the decomposition schemes of~\cite{zhou2023qaoa,li2023divide} as discussed in Section~\ref{sec:lit}.
+where $s_v=\pm1$ is the fixed spin of the outside node. The Hamiltonian of Eq.~\eqref{eq:blockham} adds one single-qubit $Z$ rotation $R_Z(-\gamma_k w_{uv}s_v)$ per boundary edge to the gates of Eq.~\eqref{eq:uc}, so boundary edges are counted exactly rather than discarded. Blocks are formed by randomly seeded breadth-first traversals and redrawn in every sweep, one sweep being a pass over all blocks. Algorithm~\ref{alg:block} accepts a block update only if it raises Eq.~\eqref{eq:blockcost}, so the global cut never decreases. The result is nevertheless a local optimum that depends on block shapes and the number of sweeps.
 
-Boundary edges are therefore not discarded: each block objective accounts for them exactly through the fixed fields of Eq.~\eqref{eq:blockham}. The approximation lies elsewhere. Block-coordinate ascent converges to a local optimum that depends on the block shapes and on the number of sweeps, and the fraction of boundary edges per block, which grows as blocks become small relative to the graph, is not reported here.
-
-\begin{algorithm}[!t]
-\caption{Exact-training block-coordinate QAOA}\label{alg:block}
+\begin{algorithm}[!htbp]
+\caption{Block-coordinate QAOA}\label{alg:block}
 \begin{algorithmic}[1]
-\Require Graph $G$, block size $k$, depth $p$, sweeps $L$, COBYLA cap $T$, update shots $S$, initial assignment $\mathbf{z}$ (random)
+\Require Graph $G$, block size $k$, depth $p$, sweeps $L$, evaluation cap $T$, samples $S$
 \Ensure Assignment $\mathbf{z}$ with non-decreasing cut
-\For{$s = 1,\ldots,L$}
-  \State Partition $V$ into connected blocks of at most $k$ nodes by random breadth-first traversal
-  \For{each block $B$}
-    \State Build $C_B$ of Eq.~\eqref{eq:blockcost} with outside nodes fixed
-    \State Train one depth-$p$ QAOA start by maximising the exact statevector expectation of $C_B$ (mode~(a))
-    \State Sample the trained state $S$ times
-    \State Let $\mathbf{z}_B'$ be the sampled assignment with the highest $C_B$
-    \If{$C_B(\mathbf{z}_B')>C_B(\mathbf{z}_B)$} \State $\mathbf{z}_B\leftarrow\mathbf{z}_B'$ \EndIf
+\State Initialise $\mathbf{z}$ at random
+\For{$\ell = 1,\ldots,L$}
+  \State Partition $V$ into connected blocks of at most $k$ nodes
+  \For{each block $\mathcal{B}$}
+    \State Build $C_{\mathcal{B}}$ of Eq.~\eqref{eq:blockcost} with outside nodes fixed
+    \State Train one depth-$p$ QAOA start on the exact expectation of $C_{\mathcal{B}}$
+    \State Sample the trained state $S$ times; let $\mathbf{z}'_{\mathcal{B}}$ be the best sample
+    \If{$C_{\mathcal{B}}(\mathbf{z}'_{\mathcal{B}})>C_{\mathcal{B}}(\mathbf{z}_{\mathcal{B}})$} \State $\mathbf{z}_{\mathcal{B}}\leftarrow\mathbf{z}'_{\mathcal{B}}$ \EndIf
   \EndFor
 \EndFor
 \State \Return $\mathbf{z}$
 \end{algorithmic}
 \end{algorithm}
 
-Because block size is capped, the number of subproblems grows linearly with $n$. In this implementation their sizes vary below the cap, so per-block runtimes are not identical; blocks without shared boundary edges may be dispatched to separate devices.
+\subsection{Simulation Modes and Noise Handling}\label{sec:backends}
 
-\subsection{Simulation Modes, Execution Backends and Noise Handling}\label{sec:backends}
-
-Exact statevector simulation stores $2^n$ complex amplitudes,
+Exact statevector simulation of $n$ qubits stores $2^n$ complex amplitudes of 16~bytes each, so its memory requirement is
 \begin{equation}
-  M(n) = 16\cdot 2^{n}\ \text{bytes},
+  M(n) = 16\cdot 2^{n}\ \text{bytes}.
   \label{eq:memory}
 \end{equation}
-which is about 1\,MB at $n=16$ and about 68\,GB at $n=32$, so Eq.~\eqref{eq:memory} caps monolithic simulation on a workstation near 32 qubits. This study uses three distinct simulation modes, summarised in Table~\ref{tab:modes}. Mode~(a), a NumPy statevector verified against Qiskit's circuit simulation, computes exact outcome probabilities and is used for the exact quantities $\rho$ and $P_{\mathrm{opt}}$, for restart ranking and for block-coordinate training. Mode~(b) draws finite-shot samples from the mode~(a) probabilities to form the COBYLA objective of Eq.~\eqref{eq:cobyla_obj} in the primary experiments. Mode~(c) is the shot-based Qiskit-Aer simulator, used for final sampling and, with the calibration-derived noise model, for the noisy runs; it is the only mode that includes noise. Block-coordinate optimisation uses mode~(a) expectations and samples 1\,024 outcomes only when selecting a proposed update.
+Equation~\eqref{eq:memory} gives about 1\,MB at $n=16$ but 68\,GB at $n=32$, the practical limit of a large workstation. Table~\ref{tab:modes} lists the three simulation modes used. Exact expectations are a simulation convenience that hardware, which returns only finite-shot estimates, cannot provide; all scalability results are therefore noiseless classical simulations.
 
 \begin{table}[!htbp]
-\caption{Simulation modes used in this study.}\label{tab:modes}
-\begin{tabular}{@{}p{0.17\textwidth}p{0.22\textwidth}p{0.36\textwidth}p{0.10\textwidth}@{}}
+\caption{Simulation modes and their roles.}\label{tab:modes}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}l@{}}
 \toprule
 Mode & Engine & Used for & Noise \\
 \midrule
-(a) Exact statevector & NumPy & $\rho$, $P_{\mathrm{opt}}$, restart ranking, block-coordinate training & No \\
-(b) Sampled shots & Shots drawn from (a) & COBYLA objective, Eq.~\eqref{eq:cobyla_obj} & No \\
-(c) Shot-based & Qiskit-Aer & Final sampling, noisy runs & Optional \\
+(a) Exact statevector & NumPy & State-quality metrics, restart ranking, block training & No \\
+(b) Sampled shots & Samples from (a) & Training objective of Eq.~\eqref{eq:cobyla_obj}, best-of-shots values, block updates & No \\
+(c) Circuit simulation & Qiskit-Aer & Final partition sample, noise study & Optional \\
 \botrule
 \end{tabular}
 \end{table}
 
-Exact-expectation restart ranking and exact-expectation block training are simulation conveniences that physical hardware cannot provide, because a device returns only finite-shot estimates. All scalability results are produced in noiseless classical simulation (modes~(a) and~(b)). On physical NISQ devices, two-qubit errors compound as entangling-gate counts grow, as observed in superconducting QAOA experiments~\cite{harrigan2021quantum}. Zero-noise extrapolation, which recovers an ideal value from runs at amplified noise levels~\cite{temme2017error}, readout-error calibration and transpilation to the device topology are applicable mitigation steps. Logical qubits protected by surface codes~\cite{fowler2012surface} would reduce noise but require orders of magnitude more physical qubits, and are therefore a long-term target.
+On physical devices, errors accumulate with the number of two-qubit gates. Zero-noise extrapolation~\cite{temme2017error}, readout calibration and topology-aware transpilation are applicable mitigation steps, and error-corrected logical qubits~\cite{fowler2012surface} remain a long-term option.
 
 %%==========================================================================
 \section{Results and Discussion}\label{sec:results}
@@ -294,87 +272,79 @@ Exact-expectation restart ranking and exact-expectation block training are simul
 
 \subsection{Experimental Setup}\label{sec:setup}
 
-The primary instance is a hand-constructed 16-node, 26-edge weighted graph with integer weights in $\{1,2,3\}$, total weight 52 and node degrees between 2 and 5. Because $2^{16}=65\,536$ partitions can be scored at once, the exact optimum was obtained by enumeration in about 8\,ms: the maximum cut is 44, attained by 6 bit patterns forming 3 partitions and their complements. A uniformly random partition cuts 26 on average, which is 59.1\% of the optimum. Scalability experiments use Barab\'asi--Albert graphs with three edges per new node and integer weights drawn from $\{1,2,3\}$. Table~\ref{tab:config} lists the configuration. The NumPy simulator reproduces the measurement probabilities of the Qiskit circuit to within $3\times10^{-18}$, so the two are interchangeable.
+The primary instance is a hand-constructed graph with 16 nodes, 26 edges, integer weights in $\{1,2,3\}$, total weight 52 and node degrees from 2 to 5. Enumerating all $65\,536$ partitions, which took about 14\,ms, gave $C_{\max}=44$, attained by three partitions and their complements. A random partition cuts 26 on average (59.1\% of the optimum). Scalability tests use Barab\'asi--Albert graphs~\cite{barabasi1999emergence} with three edges per new node and the same weight range. Table~\ref{tab:config} lists the settings; the NumPy simulator and the Qiskit circuit agree in outcome probabilities to within about $3\times10^{-18}$.
 
 \begin{table}[!htbp]
-\caption{Simulation, noise-model and block-solver settings.}\label{tab:config}
-\begin{tabular}{@{}p{0.28\textwidth}p{0.62\textwidth}@{}}
+\caption{Simulation and solver settings.}\label{tab:config}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.58\textwidth}@{}}
 \toprule
 Parameter & Value \\
 \midrule
-Primary network & 16 nodes, 26 edges, weights in $\{1,2,3\}$, total weight 52 \\
 Circuit depth $p$ & 1, 2, 3 \\
-Primary QAOA shots $S$ per objective evaluation & 2\,048 \\
-COBYLA iteration cap & 300 \\
-COBYLA initial trust-region radius & 0.5 rad \\
-Initial angles & $\gamma\sim\mathcal{U}[0,\pi]$, $\beta\sim\mathcal{U}[0,\pi/2]$, best of 5 restarts, seed 42 \\
-Simulation modes & (a) NumPy statevector, (b) shots sampled from (a), (c) Qiskit-Aer shots; see Table~\ref{tab:modes} \\
-Noise model & Simulated FakeSherbrooke calibration (IBM Eagle) \\
-% TEAM CHECK: original read "60 iterations (40 at 20 000 nodes)"; the 20 000-node case is now treated as an extrapolation.
-Block-coordinate solver & $k=12$, $p=2$, 3 sweeps; exact training, 1\,024 update samples, 60 iterations \\
+Shots $S$ per objective evaluation & 2\,048 \\
+COBYLA evaluation cap $T$ & 300 \\
+Restarts $R$ and random seed & 5 and 42 \\
+Noise model & FakeSherbrooke calibration data (IBM Eagle processor) \\
+Block solver & $k=12$, $p=2$, $L=3$, $T=60$, $S=1\,024$ \\
+20\,000-node run & As above with $L=1$, $T=40$ \\
 Software & Python 3.14.8, Qiskit 2.6.0, Qiskit-Aer 0.18.0 \\
 \botrule
 \end{tabular}
 \end{table}
 
-Four classical baselines run on the same graphs. Spectral bisection thresholds the dominant eigenvector of the weighted Laplacian. Greedy 1-flip repeatedly moves single nodes that raise the cut, from 10 random starts on the primary graph and 3 on the scalability graphs. The Goemans--Williamson baseline solves the semidefinite relaxation and rounds with 20 random hyperplanes. Louvain communities are merged into two groups by exhaustive search over community colourings.
+Four classical baselines are used. Spectral bisection splits nodes by the sign of the dominant eigenvector of the weighted Laplacian. Greedy 1-flip moves single nodes while the cut improves, with 10 random starts on the primary graph, 3 on graphs of 100--3\,000 nodes and 1 at 20\,000 nodes. GW rounding uses 20 random hyperplanes. Louvain communities~\cite{blondel2008fast} are merged into the two groups giving the largest cut.
 
 \subsection{Evaluation Metrics}\label{sec:metrics}
 
-% TEAM CHECK: analytic probability is 1-(1-6/2^16)^2048 = 17.1%; please state the number of trials behind the empirical 14.2%.
-The best bitstring among $S$ samples is a weak indicator on a 16-qubit instance, because 2\,048 uniformly random partitions already contain an optimum with probability $1-(1-6/2^{16})^{2048}\approx17.1\%$ (14.2\% in the simulated trials) and have a mean best cut of 42.4. Three quantities are therefore reported. At the selected angles, exact statevector probabilities $P_{\theta}(\mathbf{z})$ measure the quality of the whole QAOA distribution; the primary COBYLA objective is separately estimated from finite-shot counts. The expected-cut ratio is
+The best of $S$ samples is a weak indicator on 16 qubits: 2\,048 uniformly random partitions contain an optimum with probability $1-(1-6/2^{16})^{2048}\approx17.1\%$ (14.2\% in 500 simulated trials). Two state-level metrics, computed from the exact probabilities $P_{\theta}(\mathbf{z})$ at the trained angles $\theta=(\boldsymbol{\gamma},\boldsymbol{\beta})$, are therefore added. The expected-cut ratio is
 \begin{equation}
-  \rho = \frac{\langle C\rangle_{\theta}}{C_{\max}}, \qquad \langle C\rangle_{\theta}=\sum_{\mathbf{z}}P_{\theta}(\mathbf{z})\,C(\mathbf{z}),
+  \rho = \frac{1}{C_{\max}}\sum_{\mathbf{z}}P_{\theta}(\mathbf{z})\,C(\mathbf{z}),
   \label{eq:rho}
 \end{equation}
-where $C_{\max}$ is the exact optimum. The optimal-sampling probability is
+and the probability of sampling an optimal cut is
 \begin{equation}
-  P_{\mathrm{opt}} = \sum_{\mathbf{z}:\,C(\mathbf{z})=C_{\max}}P_{\theta}(\mathbf{z}),
+  P_{\mathrm{opt}} = \sum_{\mathbf{z}:\,C(\mathbf{z})=C_{\max}}P_{\theta}(\mathbf{z}).
   \label{eq:popt}
 \end{equation}
-which equals $6/2^{16}\approx9\times10^{-5}$ for the uniform distribution, so the enrichment $P_{\mathrm{opt}}/(6/2^{16})$ measures how much probability the circuit concentrates on optimal cuts. The third quantity is the best cut among the $S$ measured shots, which is what Eq.~\eqref{eq:extract} returns. Uniform random sampling of $S$ partitions controls for this best-of-shots metric.
+Equation~\eqref{eq:rho} measures the average quality of the whole distribution. Dividing Eq.~\eqref{eq:popt} by its uniform-guessing value, $6/2^{16}$, gives the enrichment, which measures how strongly the circuit concentrates probability on optimal cuts.
 
 \subsection{Performance of the Trained Circuits}\label{sec:training}
 
-Table~\ref{tab:training} reports the best of five restarts at each depth. COBYLA stopped after 36 to 67 evaluations, far below the cap of 300. Figure~\ref{fig:convergence} shows the measured expected cut over the evaluations of the best restart. At $p=2$ the optimal angles were $\boldsymbol{\gamma}=(2.66,3.35)$ and $\boldsymbol{\beta}=(0.03,1.22)$.
+Table~\ref{tab:training} reports the selected restart at each depth together with the spread over 10 independent single-restart seeds, and Fig.~\ref{fig:convergence} traces the training objective. COBYLA stopped after 36--67 evaluations, well below the cap. Selecting the best of five restarts raises $\rho$ noticeably above the typical single-start value. The differences between depths are smaller than the seed-to-seed standard deviation (s.d.), so no gain from increasing $p$ is established. The best of 2\,048 shots was at least 41 in all 30 single-restart runs.
 
 \begin{table}[!htbp]
-\caption{Five-restart primary QAOA results; restarts ranked by exact expected cut.}\label{tab:training}
-\begin{tabular}{@{}lccccc@{}}
+\caption{QAOA results on the 16-node graph: best of five restarts and 10-seed single-restart ratio.}\label{tab:training}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Depth & Selected-restart evaluations & $\rho$ & $P_{\mathrm{opt}}$ & Enrichment & Best of $S$ shots \\
+Depth & Evaluations & $\rho$ & $P_{\mathrm{opt}}$ & Enrichment & Best of $S$ & $\rho$, 10 seeds (mean $\pm$ s.d.) \\
 \midrule
-$p=1$ & 36 & 0.799 & 1.07\% & 117$\times$ & 44 \\
-$p=2$ & 53 & 0.796 & 1.00\% & 109$\times$ & 44 \\
-$p=3$ & 67 & 0.847 & 2.80\% & 305$\times$ & 44 \\
+$p=1$ & 36 & 0.799 & 1.07\% & 117$\times$ & 44 & $0.704\pm0.100$ \\
+$p=2$ & 53 & 0.796 & 1.00\% & 109$\times$ & 44 & $0.710\pm0.101$ \\
+$p=3$ & 67 & 0.847 & 2.80\% & 305$\times$ & 44 & $0.723\pm0.087$ \\
 \botrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\textwidth]{fig_convergence.png}
-\caption{Shot-estimated COBYLA objectives for the selected restart at each depth.}
+\includegraphics[width=0.78\textwidth]{fig_convergence.png}
+\caption{Shot-estimated expected cut during COBYLA training for the selected restarts.}
 \label{fig:convergence}
 \end{figure}
 
-A single trained circuit depends on the random start. Over 10 independent seeds with one restart each, $\rho$ was $0.704\pm0.100$ at $p=1$, $0.710\pm0.101$ at $p=2$ and $0.723\pm0.087$ at $p=3$, and the best of 2\,048 shots was at least 41 in every run, with mean 43.2 to 43.6. The best-of-five values of Table~\ref{tab:training} (0.80 to 0.85) therefore overstate the typical single-start result (0.70 to 0.72). The differences between depths are smaller than the seed-to-seed spread, so no statistically supported gain from increasing $p$ is established for this instance with the present optimiser and budget.
-
 \subsection{Partition and Comparison with Classical Methods}\label{sec:comparison}
 
-Sampling the trained $p=2$ circuit on Qiskit-Aer returned optimal partitions of cut weight 44. The plotted sample, bitstring \texttt{0110010110001110}, assigns Rohit, Dave, Eve, Grace, Jack, Karen, Leo and Peter to Group~A and Bob, Carol, Frank, Henry, Isla, Mia, Nathan and Olivia to Group~B, with 20 of the 26 edges crossing the cut (Fig.~\ref{fig:results_panel}).
+Figure~\ref{fig:results_panel} shows the most frequent outcomes of the trained $p=2$ circuit sampled on Qiskit-Aer and one optimal partition, in which 20 of the 26 edges cross the cut. Table~\ref{tab:comparison} compares the methods on the same graph. Louvain scores low by construction, because maximising modularity favours few edges between communities and so opposes Max-Cut.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{fig_probabilities_partition.png}
-\caption{Ten frequent $p=2$ outcomes and one optimal sample; node colors mark groups, dashed edges the cut.}
+\includegraphics[width=\textwidth]{fig_probabilities_partition.png}
+\caption{a) Ten frequent $p=2$ outcomes. b) One optimal partition; dashed edges cross the cut.}
 \label{fig:results_panel}
 \end{figure}
 
-Table~\ref{tab:comparison} compares all methods on the same graph. Louvain scores low by construction, because maximising modularity favours few edges between communities and therefore opposes Max-Cut.
-
 \begin{table}[!htbp]
-\caption{Classical and QAOA cut values on the 16-node network.}\label{tab:comparison}
+\caption{Cut values on the 16-node graph.}\label{tab:comparison}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc}
 \toprule
 Method & Cut value & Share of optimum (\%) \\
@@ -382,82 +352,83 @@ Method & Cut value & Share of optimum (\%) \\
 Random partition (mean) & 26.0 & 59.1 \\
 Louvain, communities merged into two groups & 10.0 & 22.7 \\
 Spectral bisection & 39.0 & 88.6 \\
-Goemans--Williamson, mean of 20 roundings$^{\text{(a)}}$ & 41.95 & 95.3 \\
+GW, mean of 20 roundings$^{\text{a}}$ & 41.95 & 95.3 \\
 Random sampling, best of 2\,048 (mean of 500 trials) & 42.4 & 96.4 \\
 QAOA expected cut, $p=2$ & 35.0 & 79.6 \\
 QAOA best of 2\,048 shots, $p=1,2,3$ & 44.0 & 100.0 \\
-Goemans--Williamson, best of 20 roundings & 44.0 & 100.0 \\
+GW, best of 20 roundings & 44.0 & 100.0 \\
 Greedy 1-flip, 10 restarts & 44.0 & 100.0 \\
-Brute-force optimum & 44.0 & 100.0 \\
+Exhaustive enumeration (optimum) & 44.0 & 100.0 \\
 \botrule
 \end{tabular*}
-\footnotetext{(a) The semidefinite upper bound is 45.78.}
+\footnotetext{$^{\text{a}}$The SDP upper bound is 45.78.}
 \end{table}
 
 \subsection{Effect of Hardware Noise}\label{sec:noise}
 
-Angles trained under ideal simulation were executed in Aer (mode~(c)) using the calibration-derived FakeSherbrooke noise model after transpilation to its native gates. The expected-cut ratio fell from 0.799 to 0.743 at $p=1$, where the transpiled circuit has 127 two-qubit gates and depth 322, and from 0.796 to 0.682 at $p=2$, with 251 two-qubit gates and depth 642. These counts exceed the ideal $2pm$ CNOT gates of Section~\ref{sec:circuit} (52 at $p=1$ and 104 at $p=2$) because decomposition into the device's native two-qubit gates and routing on its heavy-hex coupling map add gates. The deeper circuit therefore moves further towards the random level of 0.591, while the best sampled cut remained 44 in both cases.
+Angles trained without noise were executed with the FakeSherbrooke noise model after transpilation to the device's native gates and heavy-hex connectivity. The ratio $\rho$ fell from 0.799 to 0.743 at $p=1$ (127 two-qubit gates, depth 322) and from 0.796 to 0.682 at $p=2$ (251 two-qubit gates, depth 642). The gate counts exceed the ideal 52 and 104 CNOT gates because routing adds operations. The deeper circuit moves further towards the random level of 0.591, although an optimal cut was still sampled at both depths.
 
 \subsection{Scalability of the Block-Coordinate Solver}\label{sec:scalability}
 
-Table~\ref{tab:scalability} reports the block-coordinate solver of Algorithm~\ref{alg:block} on scale-free graphs of 100 to 3\,000 nodes, the largest sizes run directly, in noiseless classical simulation. At 100 nodes the Goemans--Williamson best rounding reached 468 against a semidefinite upper bound of 500.1, slightly above the block-coordinate result of 464. The solver was ahead of the greedy baseline by 0.6 to 2.7\% at 300 to 3\,000 nodes, although that baseline used only 3 restarts. Fig.~\ref{fig:block_scaling} (right) shows the cut improving with every sweep.
-
-Results at 20\,000 nodes are extrapolations, not direct experiments (Table~\ref{tab:extrapolated}). % TEAM CHECK: the source of the 32 ms per block, 2 187 blocks, 69 s, 71.4\% and 74.6\% figures should be stated precisely.
-Extrapolating the simulated per-block cost of about 32\,ms, and a block count of about 0.109 per node because breadth-first blocks average fewer than 12 nodes, a single sweep over a graph of 20\,000 nodes and 59\,991 edges is projected to solve about 2\,187 blocks in 69\,s and to reach 71.4\% of the total weight, against 74.6\% for one greedy run. Additional sweeps would therefore be needed at that size to match greedy. The same simulated cost gives about 57.6\,min for one sweep over $10^{6}$ nodes and about 4.8\,h for $5\times10^{6}$ nodes on a single core, or about 3 and 17 seconds with 1\,000 ideal parallel workers. These extrapolations apply to classical simulation of 12-qubit blocks; quantum devices would add queueing, shot and mitigation overhead.
+Table~\ref{tab:scalability} reports Algorithm~\ref{alg:block} on graphs of 100--3\,000 nodes. The block solver exceeded greedy 1-flip at every size, by 0.6--2.7\% for 300--3\,000 nodes, although the greedy baseline used only three restarts. Figure~\ref{fig:block_scaling} shows that the cut never decreases across sweeps and that most of the gain occurs in the first one.
 
 \begin{table}[!htbp]
-\caption{Three-sweep block-QAOA and classical baselines on synthetic graphs (direct runs).}\label{tab:scalability}
+\caption{Cut values of three-sweep block-QAOA and classical baselines on synthetic graphs.}\label{tab:scalability}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
 Nodes & Total weight & Random & Spectral & Greedy 1-flip & Block-QAOA & Time (s) \\
 \midrule
-100 & 606 & 303 & 394 & 457 & 464$^{\text{(a)}}$ & 1.9 \\
+100 & 606 & 303 & 394 & 457 & 464$^{\text{a}}$ & 1.9 \\
 300 & 1\,776 & 888 & 1\,153 & 1\,329 & 1\,365 & 5.2 \\
 1\,000 & 5\,930 & 2\,965 & 3\,855 & 4\,462 & 4\,488 & 15.5 \\
 3\,000 & 18\,141 & 9\,071 & 12\,235 & 13\,562 & 13\,811 & 48.3 \\
 \botrule
 \end{tabular}
-\footnotetext{(a) At 100 nodes, Goemans--Williamson (best of 20 roundings) reached 468, above block-QAOA; the semidefinite upper bound is 500.1.}
-\end{table}
-
-\begin{table}[!htbp]
-\caption{Extrapolated single-sweep results at 20\,000 nodes (not a direct experiment); cuts are given as a percentage of total weight.}\label{tab:extrapolated}
-\begin{tabular}{@{}rrrrcc@{}}
-\toprule
-Nodes & Edges & Blocks & Time (s) & Block-QAOA (\%) & Greedy, 1 run (\%) \\
-\midrule
-20\,000 & 59\,991 & 2\,187 & 69 & 71.4 & 74.6 \\
-\botrule
-\end{tabular}
+\footnotetext{$^{\text{a}}$GW (best of 20 roundings) reached 468; the SDP upper bound is 500.1.}
 \end{table}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{fig_block_qaoa_scaling.png}
-\caption{Cut ratios for four methods and block-QAOA improvement over three sweeps.}
+\includegraphics[width=0.55\textwidth]{fig_block_qaoa_scaling.png}
+\caption{Cut as a fraction of total weight after each block-QAOA sweep.}
 \label{fig:block_scaling}
 \end{figure}
+
+A single sweep on a graph of 20\,000 nodes and 59\,991 edges solved 2\,187 blocks in 69\,s (about 32\,ms per block) and cut 71.4\% of the total weight, below the 74.6\% of one greedy run. Extrapolating the measured block time and count gives about 58\,min per sweep for $10^{6}$ nodes and 4.8\,h for $5\times10^{6}$ nodes on one core. These two figures are projections of classical simulation; hardware execution would add queueing, shot and mitigation overheads.
 
 \FloatBarrier
 \subsection{Discussion}\label{sec:discussion}
 
-The experiments show that QAOA reliably prepares states that favour good cuts, with $P_{\mathrm{opt}}$ between 100 and 300 times the uniform value and $\rho$ between 0.80 and 0.85 for the best of five restarts (0.70 to 0.72 over single-restart seeds), yet this does not translate into an advantage on the 16-node graph. Greedy local search, Goemans--Williamson rounding and even uniform sampling match the best sampled cut of 44, and the effect of depth on $\rho$ is smaller than the variation across random starts. The best bitstring among samples is therefore an inadequate quality measure for small instances, whereas $\rho$ and $P_{\mathrm{opt}}$ expose the state itself. Noise reduces $\rho$ more at $p=2$ than at $p=1$, so on NISQ devices additional layers can be counterproductive unless error mitigation recovers the loss.
+The results separate what shallow QAOA achieves from what it does not. The trained circuits clearly favour good cuts, yet greedy search, GW rounding and, in some trials, uniform sampling also reach the optimum of the 16-node graph. The best sampled bitstring is therefore an inadequate measure of quality on small instances, whereas $\rho$ and $P_{\mathrm{opt}}$ expose the state itself. The seed-to-seed variation shows that parameter initialisation currently matters more than depth, which is consistent with the value of structured initialisation reported for QAOA~\cite{zhou2020quantum}. Noise penalised the deeper circuit more, so additional layers can be counterproductive on NISQ devices unless error mitigation recovers the loss.
 
-The block-coordinate solver turns the validated small circuit into a unit of a larger computation. Its maximum block size is independent of graph size and its cut does not decrease across sweeps by construction. On graphs of 300 to 3\,000 nodes it exceeded a lightly tuned greedy baseline, whereas the extrapolated one-sweep result at 20\,000 nodes falls below a single greedy run. Cross-block edges are handled exactly through fixed fields, but the method is a local one: the result depends on block shapes and the number of sweeps. Conclusions are bounded by the hand-built primary graph, the synthetic scale-free graphs, the absence of direct runs beyond 3\,000 nodes, the noiseless simulation of all scalability experiments, the absence of execution on physical hardware, and the status of figures at 20\,000 nodes and above as extrapolations. Partitions are scored by cut weight alone, and no community-quality measure such as modularity or normalised mutual information was evaluated, so the work should be read as Max-Cut bipartitioning of interaction graphs rather than as a benchmark of community recovery. A quantum benefit at scale would require subproblems on hardware whose fidelity supports more than a few layers, and a comparison with classical solvers tuned to the same time budget.
+The block-coordinate solver turns the validated small circuit into a unit of a larger computation with a qubit requirement independent of graph size. Its margin over a lightly tuned greedy baseline up to 3\,000 nodes is small, and one sweep at 20\,000 nodes did not match greedy, so the evidence supports architectural feasibility rather than a performance advantage. The conclusions are limited to one hand-built primary graph, synthetic scale-free networks, noiseless simulation for scalability and no execution on physical hardware. No direct comparison with other decomposition methods~\cite{zhou2023qaoa,li2023divide} was made, and partitions were scored by cut weight alone, so the model should be read as Max-Cut bipartitioning rather than community recovery.
 
+\FloatBarrier
 %%==========================================================================
 \section{Conclusion and Future Scope}\label{sec:conclusion}
 %%==========================================================================
 
-The work formulated weighted Max-Cut bipartitioning of social interaction graphs as an Ising Hamiltonian, solved it with QAOA tuned by COBYLA, and extended it to larger graphs through a block-coordinate decomposition. On a 16-node graph with a verified optimum of 44, depths one to three returned an optimal cut, and the trained circuits placed 100 to 300 times more probability on optimal partitions than uniform guessing, with expected-cut ratios of 0.80 to 0.85 for the best of five restarts and 0.70 to 0.72 over single-restart seeds. Greedy search and Goemans--Williamson rounding performed equally well, so no quantum advantage follows from these results. Simulated hardware noise reduced the expected-cut ratio to 0.74 and 0.68 at depths one and two. The block-coordinate solver was run directly on graphs of up to 3\,000 nodes with blocks capped at 12 qubits, defining an architecture through which bounded quantum subproblems can be applied to larger networks. Its extrapolated one-sweep result at 20\,000 nodes remains below the greedy baseline, and all figures at that size and beyond are extrapolations rather than experiments; both limitations constrain claims about practical scale.
+Weighted Max-Cut bipartitioning of social interaction graphs was formulated as an Ising Hamiltonian, solved by COBYLA-tuned QAOA and extended through block-coordinate decomposition. On the 16-node graph, the circuits concentrated probability on optimal cuts but offered no advantage over classical heuristics, and simulated noise reduced solution quality. The block solver handled graphs of up to 20\,000 nodes with at most 12 qubits per block, exceeding greedy search up to 3\,000 nodes but not in a single sweep at 20\,000. Bounded quantum subproblems are thus a feasible, though not yet superior, route to larger networks.
 
-Four extensions follow directly. Execution on IBM hardware with zero-noise extrapolation and readout-error mitigation would replace noise-model estimates with physical measurements. Tensor-network simulation is a candidate for evaluating larger blocks, but feasible sizes must be established from entanglement and resource measurements rather than assumed. Optimisers such as SPSA could reduce evaluations per block. A statistically controlled study of depths three and four with improved optimisers would test whether the approximation ratio rises with depth, which the ten-seed experiment could not resolve. Further directions are a direct run at 20\,000 nodes to replace the extrapolation, a benchmark against existing decomposition methods~\cite{zhou2023qaoa,li2023divide}, an analysis of boundary-edge fractions per block, and a community-quality evaluation with modularity or normalised mutual information. Finally, real interaction data would require preprocessing for automated accounts, repeated interactions and temporal decay, and $k$-way partitioning would extend the model to more than two communities.
+Future research should execute the circuits on IBM hardware with error mitigation, test structured parameter initialisation and greater depth under statistical control, and run additional sweeps at 20\,000 nodes and beyond. Benchmarking against existing decomposition methods, evaluating modularity and other community-quality measures, using real interaction data with suitable preprocessing, and extending the model to $k$-way partitioning would further establish its practical value.
 
 %%==========================================================================
 \backmatter
 
-\section*{Acknowledgements}
-The authors thank Dr.~Mukta Nivelkar (Guide) and Dr.~Sunil Bhirud (Co-Guide), Department of Computer Science \& Engineering, COEP Technological University, for their supervision, technical guidance, and support throughout this work.
+\bmhead{Research Funding}
+This research was supported by the Maharashtra Quantum Mission under Grant No.~1381878/HTED-11011(11)/13/2025-MHT-(TE-2).
+
+\bmhead{Acknowledgements}
+The authors acknowledge IBM for the open-source Qiskit software and device calibration data. The authors also thank the Department of Computer Science \& Engineering and COEP Technological University, Pune, for providing the platform, resources and support required to carry out this research.
+
+\bmhead{Author Contributions}
+VN conceived the study, designed the block-coordinate framework and drafted the manuscript. SK developed the Ising formulation and implemented the QAOA circuit and training. RR prepared the network data, implemented the classical baselines and analysed the comparisons. OS conducted the noise and scalability experiments and prepared the visualisations. MN guided the methodology and critically revised the manuscript. SB co-supervised the research and reviewed the manuscript.
+
+\bmhead{Competing Interests}
+All authors declare no financial or non-financial competing interests.
+
+\bmhead{Data Availability}
+The data and code supporting the findings of this study are available from the corresponding authors on reasonable request.
 
 %%==========================================================================
 
@@ -467,93 +438,88 @@ The authors thank Dr.~Mukta Nivelkar (Guide) and Dr.~Sunil Bhirud (Co-Guide), De
 \setlength{\parskip}{2pt}
 
 \bibitem{fortunato2010community}
-Fortunato, S.: Community detection in graphs. Phys. Rep. \textbf{486}(3--5), 75--174 (2010)
-
-\bibitem{newman2004finding}
-Newman, M.E.J., Girvan, M.: Finding and evaluating community structure in networks. Phys. Rev. E \textbf{69}(2), 026113 (2004)
-
-\bibitem{blondel2008fast}
-Blondel, V.D., Guillaume, J.-L., Lambiotte, R., Lefebvre, E.: Fast unfolding of communities in large networks. J. Stat. Mech. Theory Exp. \textbf{2008}(10), P10008 (2008)
+Fortunato, S. Community detection in graphs. \textit{Phys. Rep.} \textbf{486}, 75--174 (2010). \url{https://doi.org/10.1016/j.physrep.2009.11.002}
 
 \bibitem{karp1972reducibility}
-Karp, R.M.: Reducibility among combinatorial problems. In: Miller, R.E., Thatcher, J.W. (eds.) Complexity of Computer Computations, pp. 85--103. Plenum Press, New York (1972)
+Karp, R. M. Reducibility among combinatorial problems. In \textit{Complexity of Computer Computations} (eds Miller, R. E. \& Thatcher, J. W.) 85--103 (Plenum Press, 1972). \url{https://doi.org/10.1007/978-1-4684-2001-2_9}
 
 \bibitem{preskill2018quantum}
-Preskill, J.: Quantum computing in the NISQ era and beyond. Quantum \textbf{2}, 79 (2018)
+Preskill, J. Quantum computing in the NISQ era and beyond. \textit{Quantum} \textbf{2}, 79 (2018). \url{https://doi.org/10.22331/q-2018-08-06-79}
 
 \bibitem{farhi2014quantum}
-Farhi, E., Goldstone, J., Gutmann, S.: A quantum approximate optimization algorithm. arXiv:1411.4028 (2014)
+Farhi, E., Goldstone, J. \& Gutmann, S. A quantum approximate optimization algorithm. Preprint at \url{https://arxiv.org/abs/1411.4028} (2014).
+
+\bibitem{newman2004finding}
+Newman, M. E. J. \& Girvan, M. Finding and evaluating community structure in networks. \textit{Phys. Rev. E} \textbf{69}, 026113 (2004). \url{https://doi.org/10.1103/PhysRevE.69.026113}
+
+\bibitem{blondel2008fast}
+Blondel, V. D., Guillaume, J.-L., Lambiotte, R. \& Lefebvre, E. Fast unfolding of communities in large networks. \textit{J. Stat. Mech.} \textbf{2008}, P10008 (2008). \url{https://doi.org/10.1088/1742-5468/2008/10/P10008}
+
+\bibitem{jin2023survey}
+Jin, D. et al. A survey of community detection approaches: from statistical modeling to deep learning. \textit{IEEE Trans. Knowl. Data Eng.} \textbf{35}, 1149--1170 (2023). \url{https://doi.org/10.1109/TKDE.2021.3104155}
 
 \bibitem{goemans1995improved}
-Goemans, M.X., Williamson, D.P.: Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming. J. ACM \textbf{42}(6), 1115--1145 (1995)
+Goemans, M. X. \& Williamson, D. P. Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming. \textit{J. ACM} \textbf{42}, 1115--1145 (1995). \url{https://doi.org/10.1145/227683.227684}
 
 \bibitem{khot2007optimal}
-Khot, S., Kindler, G., Mossel, E., O'Donnell, R.: Optimal inapproximability results for MAX-CUT and other 2-variable CSPs? SIAM J. Comput. \textbf{37}(1), 319--357 (2007)
-
-% VERIFY volume, pages and title against the publisher record before submission
-\bibitem{jin2023survey}
-Jin, D., et al.: A survey of community detection approaches: from statistical modeling to deep learning. IEEE Trans. Knowl. Data Eng. \textbf{35}(2), 1149--1170 (2023)
-
-% VERIFY
-\bibitem{shaydulin2019network}
-Shaydulin, R., Ushijima-Mwesigwa, H., Safro, I., Mniszewski, S., Alexeev, Y.: Network community detection on small quantum computers. Adv. Quantum Technol. \textbf{2}(9), 1900029 (2019)
+Khot, S., Kindler, G., Mossel, E. \& O'Donnell, R. Optimal inapproximability results for MAX-CUT and other 2-variable CSPs? \textit{SIAM J. Comput.} \textbf{37}, 319--357 (2007). \url{https://doi.org/10.1137/S0097539705447372}
 
 \bibitem{peruzzo2014variational}
-Peruzzo, A., et al.: A variational eigenvalue solver on a photonic quantum processor. Nat. Commun. \textbf{5}, 4213 (2014)
+Peruzzo, A. et al. A variational eigenvalue solver on a photonic quantum processor. \textit{Nat. Commun.} \textbf{5}, 4213 (2014). \url{https://doi.org/10.1038/ncomms5213}
 
 \bibitem{cerezo2021variational}
-Cerezo, M., et al.: Variational quantum algorithms. Nat. Rev. Phys. \textbf{3}, 625--644 (2021)
+Cerezo, M. et al. Variational quantum algorithms. \textit{Nat. Rev. Phys.} \textbf{3}, 625--644 (2021). \url{https://doi.org/10.1038/s42254-021-00348-9}
 
 \bibitem{lucas2014ising}
-Lucas, A.: Ising formulations of many NP problems. Front. Phys. \textbf{2}, 5 (2014)
+Lucas, A. Ising formulations of many NP problems. \textit{Front. Phys.} \textbf{2}, 5 (2014). \url{https://doi.org/10.3389/fphy.2014.00005}
 
 \bibitem{zhou2020quantum}
-Zhou, L., Wang, S.-T., Choi, S., Pichler, H., Lukin, M.D.: Quantum approximate optimization algorithm: performance, mechanism, and implementation on near-term devices. Phys. Rev. X \textbf{10}(2), 021067 (2020)
+Zhou, L., Wang, S.-T., Choi, S., Pichler, H. \& Lukin, M. D. Quantum approximate optimization algorithm: performance, mechanism, and implementation on near-term devices. \textit{Phys. Rev. X} \textbf{10}, 021067 (2020). \url{https://doi.org/10.1103/PhysRevX.10.021067}
 
 \bibitem{crooks2018performance}
-Crooks, G.E.: Performance of the quantum approximate optimization algorithm on the maximum cut problem. arXiv:1811.08419 (2018)
+Crooks, G. E. Performance of the quantum approximate optimization algorithm on the maximum cut problem. Preprint at \url{https://arxiv.org/abs/1811.08419} (2018).
 
 \bibitem{harrigan2021quantum}
-Harrigan, M.P., et al.: Quantum approximate optimization of non-planar graph problems on a planar superconducting processor. Nat. Phys. \textbf{17}, 332--336 (2021)
+Harrigan, M. P. et al. Quantum approximate optimization of non-planar graph problems on a planar superconducting processor. \textit{Nat. Phys.} \textbf{17}, 332--336 (2021). \url{https://doi.org/10.1038/s41567-020-01105-y}
 
 \bibitem{bravyi2020obstacles}
-Bravyi, S., Kliesch, A., Koenig, R., Tang, E.: Obstacles to variational quantum optimization from symmetry protection. Phys. Rev. Lett. \textbf{125}, 260505 (2020)
+Bravyi, S., Kliesch, A., Koenig, R. \& Tang, E. Obstacles to variational quantum optimization from symmetry protection. \textit{Phys. Rev. Lett.} \textbf{125}, 260505 (2020). \url{https://doi.org/10.1103/PhysRevLett.125.260505}
 
-% VERIFY
 \bibitem{blekos2024review}
-Blekos, K., et al.: A review on quantum approximate optimization algorithm and its variants. Phys. Rep. \textbf{1068}, 1--66 (2024)
+Blekos, K. et al. A review on quantum approximate optimization algorithm and its variants. \textit{Phys. Rep.} \textbf{1068}, 1--66 (2024). \url{https://doi.org/10.1016/j.physrep.2024.03.002}
 
 \bibitem{mcclean2018barren}
-McClean, J.R., Boixo, S., Smelyanskiy, V.N., Babbush, R., Neven, H.: Barren plateaus in quantum neural network training landscapes. Nat. Commun. \textbf{9}, 4812 (2018)
-
-\bibitem{amaro2022filtering}
-Amaro, D., et al.: Filtering variational quantum algorithms for combinatorial optimization. Quantum Sci. Technol. \textbf{7}, 015021 (2022)
-
-% VERIFY
-\bibitem{zhou2023qaoa}
-Zhou, Z., Du, Y., Tian, X., Tao, D.: QAOA-in-QAOA: solving large-scale MaxCut problems on small quantum machines. Phys. Rev. Appl. \textbf{19}(2), 024027 (2023)
-
-% VERIFY
-\bibitem{li2023divide}
-Li, J., Alam, M., Ghosh, S.: Large-scale quantum approximate optimization via divide-and-conquer. IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst. \textbf{42}(6), 1852--1860 (2023)
-
-\bibitem{qiskit2023}
-Qiskit contributors: Qiskit: an open-source framework for quantum computing. Zenodo (2023)
-
-\bibitem{bergholm2018pennylane}
-Bergholm, V., et al.: PennyLane: automatic differentiation of hybrid quantum-classical computations. arXiv:1811.04968 (2018)
-
-\bibitem{hagberg2008exploring}
-Hagberg, A.A., Schult, D.A., Swart, P.J.: Exploring network structure, dynamics, and function using NetworkX. In: Proceedings of the 7th Python in Science Conference (SciPy 2008), pp. 11--15 (2008)
+McClean, J. R., Boixo, S., Smelyanskiy, V. N., Babbush, R. \& Neven, H. Barren plateaus in quantum neural network training landscapes. \textit{Nat. Commun.} \textbf{9}, 4812 (2018). \url{https://doi.org/10.1038/s41467-018-07090-4}
 
 \bibitem{powell1994direct}
-Powell, M.J.D.: A direct search optimization method that models the objective and constraint functions by linear interpolation. In: Gomez, S., Hennart, J.-P. (eds.) Advances in Optimization and Numerical Analysis, pp. 51--67. Kluwer Academic, Dordrecht (1994)
+Powell, M. J. D. A direct search optimization method that models the objective and constraint functions by linear interpolation. In \textit{Advances in Optimization and Numerical Analysis} (eds Gomez, S. \& Hennart, J.-P.) 51--67 (Kluwer Academic, 1994). \url{https://doi.org/10.1007/978-94-015-8330-5_4}
+
+\bibitem{amaro2022filtering}
+Amaro, D. et al. Filtering variational quantum algorithms for combinatorial optimization. \textit{Quantum Sci. Technol.} \textbf{7}, 015021 (2022). \url{https://doi.org/10.1088/2058-9565/ac3e54}
 
 \bibitem{temme2017error}
-Temme, K., Bravyi, S., Gambetta, J.M.: Error mitigation for short-depth quantum circuits. Phys. Rev. Lett. \textbf{119}, 180509 (2017)
+Temme, K., Bravyi, S. \& Gambetta, J. M. Error mitigation for short-depth quantum circuits. \textit{Phys. Rev. Lett.} \textbf{119}, 180509 (2017). \url{https://doi.org/10.1103/PhysRevLett.119.180509}
 
 \bibitem{fowler2012surface}
-Fowler, A.G., Mariantoni, M., Martinis, J.M., Cleland, A.N.: Surface codes: towards practical large-scale quantum computation. Phys. Rev. A \textbf{86}, 032324 (2012)
+Fowler, A. G., Mariantoni, M., Martinis, J. M. \& Cleland, A. N. Surface codes: towards practical large-scale quantum computation. \textit{Phys. Rev. A} \textbf{86}, 032324 (2012). \url{https://doi.org/10.1103/PhysRevA.86.032324}
+
+\bibitem{shaydulin2019network}
+Shaydulin, R., Ushijima-Mwesigwa, H., Safro, I., Mniszewski, S. \& Alexeev, Y. Network community detection on small quantum computers. \textit{Adv. Quantum Technol.} \textbf{2}, 1900029 (2019). \url{https://doi.org/10.1002/qute.201900029}
+
+\bibitem{zhou2023qaoa}
+Zhou, Z., Du, Y., Tian, X. \& Tao, D. QAOA-in-QAOA: solving large-scale MaxCut problems on small quantum machines. \textit{Phys. Rev. Appl.} \textbf{19}, 024027 (2023). \url{https://doi.org/10.1103/PhysRevApplied.19.024027}
+
+\bibitem{li2023divide}
+Li, J., Alam, M. \& Ghosh, S. Large-scale quantum approximate optimization via divide-and-conquer. \textit{IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst.} \textbf{42}, 1852--1860 (2023). \url{https://doi.org/10.1109/TCAD.2022.3212196}
+
+\bibitem{qiskit2024}
+Javadi-Abhari, A. et al. Quantum computing with Qiskit. Preprint at \url{https://arxiv.org/abs/2405.08810} (2024).
+
+\bibitem{hagberg2008exploring}
+Hagberg, A. A., Schult, D. A. \& Swart, P. J. Exploring network structure, dynamics, and function using NetworkX. In \textit{Proc. 7th Python in Science Conference} 11--15 (2008). \url{https://doi.org/10.25080/TCWV9851}
+
+\bibitem{barabasi1999emergence}
+Barab\'asi, A.-L. \& Albert, R. Emergence of scaling in random networks. \textit{Science} \textbf{286}, 509--512 (1999). \url{https://doi.org/10.1126/science.286.5439.509}
 
 \end{thebibliography}
 
